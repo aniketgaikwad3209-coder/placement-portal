@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>�� Placement Portal - Advanced Features Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #3b82f6;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* Features */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1f2937;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #1f2937;
+        }
+
+        .feature-card p {
+            color: #6b7280;
+        }
+
+        /* Demo Section */
+        .demo-section {
+            padding: 80px 0;
+            background: #f1f5f9;
+        }
+
+        .demo-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1f2937;
+        }
+
+        .demo-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .tab-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Resume Upload */
+        .resume-upload {
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            background: #f9fafb;
+            transition: all 0.3s;
+        }
+
+        .resume-upload:hover {
+            border-color: #3b82f6;
+            background: #f0f9ff;
+        }
+
+        .resume-upload input[type="file"] {
+            display: none;
+        }
+
+        .upload-label {
+            cursor: pointer;
+            color: #3b82f6;
+            font-weight: 500;
+        }
+
+        .resume-preview {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #e0f2fe;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        /* Job Filters */
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Matchmaking Results */
+        .match-results {
+            margin-top: 2rem;
+        }
+
+        .match-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .match-score {
+            background: #10b981;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            z-index: 1001;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background: #ef4444;
+        }
+
+        /* Stats */
+        .stats {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .stats h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1f2937;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: #3b82f6;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: #6b7280;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+
+        /* Keyframes */
+        @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+        @keyframes slideUp { from { transform: translateY(16px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+        @keyframes popIn { 0% { transform: scale(0.95); opacity: 0 } 60% { transform: scale(1.02); opacity: 1 } 100% { transform: scale(1) } }
+
+        /* Animation helpers */
+        .animate-fade { animation: fadeIn .5s ease both; }
+        .animate-slide { animation: slideUp .45s ease both; }
+        .animate-pop { animation: popIn .35s ease both; }
+
+        /* Subtle hover/active interactions */
+        .btn { transition: transform .15s ease, box-shadow .2s ease, background .2s ease; }
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+        .btn:active { transform: translateY(0); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+        .match-card { transition: transform .2s ease, box-shadow .25s ease; }
+        .match-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,0.08); }
+
+        .tab-btn { position: relative; overflow: hidden; }
+        .tab-btn::after { content: ""; position: absolute; left: 10%; right: 90%; bottom: 4px; height: 2px; background: #3b82f6; transition: right .25s ease; }
+        .tab-btn.active::after { right: 10%; }
+
+        /* Modal animation */
+        #authModal.fade { animation: fadeIn .2s ease both; }
+        #authModalContent { transform: translateY(12px); opacity: 0; transition: transform .25s ease, opacity .25s ease; }
+        #authModalContent.open { transform: translateY(0); opacity: 1; }
+
+        /* Card polish & hover effects */
+        .card, .job-card, .match-card, .feature-card {
+            border-radius: 12px;
+            transition: transform .25s ease, box-shadow .3s ease, border-color .25s ease;
+            will-change: transform;
+        }
+        .card:hover, .job-card:hover, .match-card:hover, .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.10);
+        }
+        /* Subtle gradient border glow on hover */
+        .card:hover::after, .job-card:hover::after, .match-card:hover::after, .feature-card:hover::after {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: 13px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(59,130,246,.35), rgba(16,185,129,.35));
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor; /* for Safari */
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        /* Ensure positioned context for pseudo-element */
+        .card, .job-card, .match-card, .feature-card { position: relative; }
+
+        /* List item hover */
+        .list-row {
+            transition: background .2s ease, transform .2s ease;
+            border-radius: 8px;
+        }
+        .list-row:hover { background: #f3f4f6; transform: translateY(-2px); }
+
+        /* Basic pulse attention for status chips */
+        .chip {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            animation: fadeIn .4s ease both;
+        }
+        .chip-success { background:#dcfce7; color:#166534; }
+        .chip-info { background:#dbeafe; color:#1e40af; }
+        .chip-danger { background:#fee2e2; color:#991b1b; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">🚀 Placement Portal</div>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#demo">Demo</a>
+                    <a href="#about">About</a>
+                </div>
+                <div id="userSection">
+                    <!-- Login Trigger Button (always visible when logged out) -->
+                    <div id="loginForm" style="display: flex; gap: 1rem; align-items: center;">
+                        <button onclick="openAuthModal('login')" class="btn btn-primary" style="padding: 8px 16px;">Login</button>
+                        <button onclick="openAuthModal('register')" class="btn" style="padding: 8px 16px; background:#10b981; color:#ffffff;">Register</button>
+                    </div>
+                    
+                    <!-- User Info (shown when logged in) -->
+                    <div id="userInfo" style="display: none; align-items: center; gap: 0.75rem;">
+                        <span id="userDisplay" style="color: #3b82f6; font-weight: 500;"></span>
+                        <button onclick="logout()" id="logoutBtn" class="btn btn-secondary" style="padding: 8px 16px;">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Modal -->
+    <div id="authModal" style="display:none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000;" class="fade animate-fade">
+        <div id="authModalContent" style="max-width: 520px; margin: 8vh auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);" class="animate-slide">
+            <div style="display:flex; justify-content: space-between; align-items:center; padding: 16px 20px; background: #f8fafc; border-bottom: 1px solid #e5e7eb;">
+                <h3 id="authTitle" style="margin:0; color:#111827;">Login</h3>
+                <button onclick="closeAuthModal()" class="btn" style="background:#e5e7eb;">✖</button>
+            </div>
+            <div style="padding: 20px;">
+                <div style="display:grid; gap: 12px;">
+                    <select id="authUserType" class="form-input">
+                        <option value="">Select User Type</option>
+                        <option value="student">👨‍🎓 Student</option>
+                        <option value="company">🏢 Company</option>
+                    </select>
+                    <input type="text" id="authName" class="form-input" placeholder="Your Name / Company" style="display:none;">
+                    <input type="email" id="authEmail" class="form-input" placeholder="Email">
+                    <input type="password" id="authPassword" class="form-input" placeholder="Password">
+                </div>
+                <div style="display:flex; justify-content: space-between; align-items:center; margin-top:16px;">
+                    <div>
+                        <button id="authPrimaryBtn" onclick="submitLogin()" class="btn btn-primary">Login</button>
+                        <button id="authSecondaryBtn" onclick="switchAuthMode()" class="btn" style="margin-left:8px; background:#10b981; color:#ffffff;">Register</button>
+                    </div>
+                    <div id="authHint" style="font-size: 0.9rem; color:#6b7280;">New user? Click Register</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Advanced Placement Portal with AI Features</h1>
+            <p>Experience the future of job matching with resume parsing, smart filtering, AI matchmaking, and real-time notifications.</p>
+            <div class="hero-buttons">
+                <a href="#demo" class="btn btn-primary">🚀 Try Advanced Demo</a>
+                <a href="#features" class="btn btn-secondary">✨ See Features</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>🚀 Advanced Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>Smart Resume Parsing</h3>
+                    <p>AI-powered resume analysis that automatically extracts skills, experience, and education for perfect job matching.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Advanced Job Filtering</h3>
+                    <p>Multi-criteria job search with location, salary, skills, and company preferences for precise results.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>AI Matchmaking Engine</h3>
+                    <p>Intelligent algorithm that matches students with jobs based on skills, experience, and preferences.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Real-time Notifications</h3>
+                    <p>Instant alerts for new job openings, application updates, and personalized opportunities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="demo-section">
+        <div class="container">
+            <h2>🚀 Advanced Features Demo</h2>
+            
+            <!-- Responsive Design Showcase -->
+            <div style="background: white; border-radius: 12px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                <h3 style="margin-bottom: 1rem; color: #1f2937; text-align: center;">📱 Responsive Design Features</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                    <div style="text-align: center; padding: 1rem; background: #f0f9ff; border-radius: 8px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📱</div>
+                        <h4>Mobile First</h4>
+                        <p style="font-size: 0.875rem; color: #6b7280;">Optimized for mobile devices</p>
+                    </div>
+                    <div style="text-align: center; padding: 1rem; background: #f0f9ff; border-radius: 8px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔄</div>
+                        <h4>Flexible Grid</h4>
+                        <p style="font-size: 0.875rem; color: #6b7280;">CSS Grid & Flexbox layout</p>
+                    </div>
+                    <div style="text-align: center; padding: 1rem; background: #f0f9ff; border-radius: 8px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">💫</div>
+                        <h4>Smooth Animations</h4>
+                        <p style="font-size: 0.875rem; color: #6b7280;">CSS transitions & animations</p>
+                    </div>
+                    <div style="text-align: center; padding: 1rem; background: #f0f9ff; border-radius: 8px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎨</div>
+                        <h4>Modern UI</h4>
+                        <p style="font-size: 0.875rem; color: #6b7280;">Beautiful, intuitive design</p>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <p style="color: #6b7280; margin-bottom: 1rem;">💡 <strong>Try it:</strong> Resize your browser window to see responsive design in action!</p>
+                    <button onclick="toggleResponsiveDemo()" class="btn btn-secondary">🔄 Toggle Responsive Demo</button>
+                </div>
+            </div>
+            
+            <div class="demo-tabs">
+                <button class="tab-btn active" onclick="showTab('resume', event)">📄 Resume Parser</button>
+                <button class="tab-btn" onclick="showTab('profiles', event)">👥 View Profiles</button>
+                <button class="tab-btn" onclick="showTab('postjob', event)">🏢 Post Job</button>
+                <button class="tab-btn" onclick="showTab('filtering', event)">🔍 Job Filtering</button>
+                <button class="tab-btn" onclick="showTab('matchmaking', event)">🧠 AI Matching</button>
+                <button class="tab-btn" onclick="showTab('applications', event)">📋 Applications</button>
+                <button class="tab-btn" onclick="showTab('notifications', event)">🔔 Notifications</button>
+            </div>
+
+            <!-- Resume Parser Tab -->
+            <div id="resume-tab" class="tab-content">
+                <h3 style="margin-bottom: 1.5rem; color: #1f2937;">AI Resume Parser & Upload</h3>
+                <form onsubmit="handleResumeUpload(event)">
+                    <div class="form-group">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" class="form-input" name="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email *</label>
+                        <input type="email" class="form-input" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Resume Upload *</label>
+                        <div class="resume-upload">
+                            <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" onchange="handleFileSelect(event)">
+                            <label for="resumeFile" class="upload-label">
+                                📄 Click to upload resume (PDF, DOC, DOCX)
+                            </label>
+                            <p style="margin-top: 1rem; color: #6b7280; font-size: 0.875rem;">
+                                Our AI will automatically extract your skills and experience
+                            </p>
+                        </div>
+                    </div>
+                    <div id="resumePreview" class="resume-preview hidden">
+                        <h4>📋 Parsed Resume Data:</h4>
+                        <div id="parsedData"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">🚀 Process Resume & Create Profile</button>
+                </form>
+            </div>
+
+            <!-- Profiles Tab -->
+            <div id="profiles-tab" class="tab-content hidden">
+                <h3 style="margin-bottom: 1.5rem; color: #1f2937;">👥 User Profiles Management</h3>
+                
+                <!-- Profile Search & Filters -->
+                <div style="background: #f8fafc; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h4 style="margin-bottom: 1rem; color: #374151;">🔍 Search & Filter Profiles</h4>
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label class="filter-label">Search by Name/Email</label>
+                            <input type="text" class="form-input" id="profileSearch" placeholder="Search profiles...">
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Filter by Skills</label>
+                            <input type="text" class="form-input" id="skillFilter" placeholder="e.g., JavaScript, Python">
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Filter by Experience</label>
+                            <select class="form-input" id="experienceFilter">
+                                <option value="">All Experience Levels</option>
+                                <option value="Entry">Entry Level</option>
+                                <option value="Mid">Mid Level</option>
+                                <option value="Senior">Senior Level</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Filter by Education</label>
+                            <select class="form-input" id="educationFilter">
+                                <option value="">All Education Levels</option>
+                                <option value="High School">High School</option>
+                                <option value="Bachelor's Degree">Bachelor's Degree</option>
+                                <option value="Master's Degree">Master's Degree</option>
+                                <option value="PhD">PhD</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="searchProfiles()" class="btn btn-primary" style="margin-top: 1rem;">🔍 Search Profiles</button>
+                    <button onclick="clearProfileFilters()" class="btn btn-secondary" style="margin-top: 1rem; margin-left: 0.5rem;">🔄 Clear Filters</button>
+                </div>
+
+                <!-- Profiles List -->
+                <div id="profilesList">
+                    <h4 style="margin-bottom: 1rem; color: #374151;">👥 All User Profiles</h4>
+                    <div id="profilesContainer">
+                        <!-- Profiles will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Company Job Posting Tab -->
+            <div id="postjob-tab" class="tab-content hidden">
+                <h3 style="margin-bottom: 1.5rem; color: #1f2937;">🏢 Company Job Posting</h3>
+                
+                <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; border-left: 4px solid #3b82f6;">
+                    <h4 style="color: #1e40af; margin-bottom: 1rem;">💼 Post New Job Opportunity</h4>
+                    <p style="color: #6b7280; margin-bottom: 1rem;">Companies can post jobs and internships. Students will be automatically matched based on skills and experience.</p>
+                </div>
+
+                <form onsubmit="handleJobPosting(event)">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                        <div class="form-group">
+                            <label class="form-label">Company Name *</label>
+                            <input type="text" class="form-input" name="companyName" required placeholder="Enter your company name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Job Title *</label>
+                            <input type="text" class="form-input" name="jobTitle" required placeholder="e.g., Software Engineer, Data Analyst">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Job Type *</label>
+                            <select class="form-input" name="jobType" required>
+                                <option value="">Select job type</option>
+                                <option value="Full Time">Full Time</option>
+                                <option value="Part Time">Part Time</option>
+                                <option value="Internship">Internship</option>
+                                <option value="Contract">Contract</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Location *</label>
+                            <input type="text" class="form-input" name="location" required placeholder="e.g., New York, Remote, Hybrid">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Experience Level *</label>
+                            <select class="form-input" name="experienceLevel" required>
+                                <option value="">Select experience level</option>
+                                <option value="Entry">Entry Level (0-2 years)</option>
+                                <option value="Mid">Mid Level (3-5 years)</option>
+                                <option value="Senior">Senior Level (5+ years)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Salary Range</label>
+                            <select class="form-input" name="salaryRange">
+                                <option value="">Select salary range</option>
+                                <option value="0-50000">$0 - $50,000</option>
+                                <option value="50000-80000">$50,000 - $80,000</option>
+                                <option value="80000-120000">$80,000 - $120,000</option>
+                                <option value="120000+">$120,000+</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Required Skills *</label>
+                        <input type="text" class="form-input" name="requiredSkills" required placeholder="e.g., JavaScript, Python, React, SQL (comma separated)">
+                        <p style="font-size: 0.875rem; color: #6b7280; margin-top: 0.5rem;">These skills will be used to match with student profiles</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Education Requirements</label>
+                        <select class="form-input" name="educationRequirement">
+                            <option value="">Any Education Level</option>
+                            <option value="High School">High School</option>
+                            <option value="Bachelor's Degree">Bachelor's Degree</option>
+                            <option value="Master's Degree">Master's Degree</option>
+                            <option value="PhD">PhD</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Job Description *</label>
+                        <textarea class="form-input" name="jobDescription" rows="4" required placeholder="Describe the role, responsibilities, and what you're looking for in a candidate..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Contact Email *</label>
+                        <input type="email" class="form-input" name="contactEmail" required placeholder="Email for applications">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">🚀 Post Job Opportunity</button>
+                </form>
+
+                <!-- Posted Jobs List -->
+                <div style="margin-top: 3rem;">
+                    <h4 style="margin-bottom: 1rem; color: #374151;">📋 Recently Posted Jobs</h4>
+                    <div id="postedJobsContainer">
+                        <!-- Posted jobs will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Filtering Tab -->
+            <div id="filtering-tab" class="tab-content hidden">
+                <h3 style="margin-bottom: 1.5rem; color: #1f2937;">Advanced Job Search & Filtering</h3>
+                
+                <div class="filters">
+                    <div class="filter-group">
+                        <label class="filter-label">Job Title</label>
+                        <input type="text" class="form-input" id="jobTitle" placeholder="e.g., Software Engineer">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Location</label>
+                        <input type="text" class="form-input" id="location" placeholder="e.g., New York, Remote">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Job Type</label>
+                        <select class="form-input" id="jobType">
+                            <option value="">All Types</option>
+                            <option value="Full Time">Full Time</option>
+                            <option value="Internship">Internship</option>
+                            <option value="Part Time">Part Time</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Skills Required</label>
+                        <input type="text" class="form-input" id="skills" placeholder="e.g., JavaScript, React">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Experience Level</label>
+                        <select class="form-input" id="experience">
+                            <option value="">All Levels</option>
+                            <option value="Entry">Entry Level</option>
+                            <option value="Mid">Mid Level</option>
+                            <option value="Senior">Senior Level</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Salary Range</label>
+                        <select class="form-input" id="salary">
+                            <option value="">Any Salary</option>
+                            <option value="0-50000">$0 - $50,000</option>
+                            <option value="50000-80000">$50,000 - $80,000</option>
+                            <option value="80000-120000">$80,000 - $120,000</option>
+                            <option value="120000+">$120,000+</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button onclick="searchJobs()" class="btn btn-primary">🔍 Search Jobs</button>
+                
+                <div id="jobResults" class="match-results hidden">
+                    <h4 style="margin-bottom: 1rem;">🎯 Filtered Job Results:</h4>
+                    <div id="filteredJobs"></div>
+                </div>
+            </div>
+
+            <!-- AI Matchmaking Tab -->
+            <div id="matchmaking-tab" class="tab-content hidden">
+                <h3 style="margin-bottom: 1.5rem; color: #1f2937;">🧠 AI-Powered Matchmaking Engine</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">Your Skills (comma separated)</label>
+                    <input type="text" class="form-input" id="userSkills" placeholder="e.g., JavaScript, Python, React, Node.js" value="JavaScript, Python, React, Node.js">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Experience Level</label>
+                    <select class="form-input" id="userExperience">
+                        <option value="Entry">Entry Level (0-2 years)</option>
+                        <option value="Mid">Mid Level (3-5 years)</option>
+                        <option value="Senior">Senior Level (5+ years)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Preferred Location</label>
+                    <input type="text" class="form-input" id="userLocation" placeholder="e.g., Remote, New York, San Francisco">
+                </div>
+                
+                <button onclick="runMatchmaking()" class="btn btn-primary">🧠 Find My Perfect Matches</button>
+                
+                <div id="matchResults" class="match-results hidden">
+                    <h4 style="margin-bottom: 1rem;">🎯 AI Matchmaking Results:</h4>
+                    <div id="aiMatches"></div>
+                </div>
+            </div>
+
+            <!-- Applications Tab -->
+            <div id="applications-tab" class="tab-content hidden">
+                <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 0.75rem; flex-wrap: wrap;">
+                    <h3 style="margin-bottom: 0; color: #1f2937;">📋 Applications</h3>
+                    <div id="companyFilters" style="display:none; align-items:center; gap: 0.5rem;">
+                        <label for="companyJobFilter" style="color:#374151; font-size: 0.9rem;">Filter by Job:</label>
+                        <select id="companyJobFilter" class="form-input" onchange="displayCompanyApplications()" style="min-width: 220px;"></select>
+                    </div>
+                    <button id="quickPostJob" onclick="showTab('postjob', event)" class="btn btn-primary" style="display:none;">🏢 Post New Job</button>
+                </div>
+                
+                <div id="approvedOffers" style="display:none; background: #ecfee9; padding: 1rem; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 1.5rem;">
+                    <h4 style="color: #166534; margin-bottom: 0.5rem;">✅ Approved Offers</h4>
+                    <div id="approvedOffersContainer"></div>
+                </div>
+                
+                <div style="background: #f8fafc; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h4 style="margin-bottom: 1rem; color: #374151;">🔍 Search Applications</h4>
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label class="filter-label">Search by Job Title</label>
+                            <input type="text" class="form-input" id="appSearch" placeholder="e.g., Software Engineer">
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Filter by Status</label>
+                            <select class="form-input" id="appStatusFilter">
+                                <option value="">All Statuses</option>
+                                <option value="Applied">Applied</option>
+                                <option value="Interviewing">Interviewing</option>
+                                <option value="Rejected">Rejected</option>
+                                <option value="Accepted">Accepted</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="searchApplications()" class="btn btn-primary" style="margin-top: 1rem;">🔍 Search Applications</button>
+                    <button onclick="clearApplicationFilters()" class="btn btn-secondary" style="margin-top: 1rem; margin-left: 0.5rem;">🔄 Clear Filters</button>
+                </div>
+ 
+                <div id="applicationsList">
+                    <h4 style="margin-bottom: 1rem; color: #374151;">👥 Applications</h4>
+                    <div id="applicationsContainer">
+                        <!-- Applications will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications Tab -->
+            <div id="notifications-tab" class="tab-content hidden">
+                <h3 style="margin-bottom: 1.5rem; color: #1f2937;">🔔 Smart Notification System</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">Notification Preferences</label>
+                    <div style="margin-top: 0.5rem;">
+                        <label style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                            <input type="checkbox" id="newJobs" checked style="margin-right: 0.5rem;">
+                            New job openings matching your skills
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                            <input type="checkbox" id="applicationUpdates" checked style="margin-right: 0.5rem;">
+                            Application status updates
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                            <input type="checkbox" id="skillMatches" checked style="margin-right: 0.5rem;">
+                            New opportunities based on skill matches
+                        </label>
+                    </div>
+                </div>
+                
+                <button onclick="testNotifications()" class="btn btn-primary">🔔 Test Notifications</button>
+                
+                <div style="margin-top: 2rem;">
+                    <h4>📱 Notification History:</h4>
+                    <div id="notificationHistory" style="max-height: 300px; overflow-y: auto; background: #f8fafc; padding: 1rem; border-radius: 8px;">
+                        <p style="color: #6b7280; text-align: center;">No notifications yet. Test the system above!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Tab -->
+            
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <h2>Platform Impact with AI Features</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>95%</h3>
+                    <p>Resume Parse Accuracy</p>
+                </div>
+                <div class="stat-item">
+                    <h3>3x</h3>
+                    <p>Better Job Matches</p>
+                </div>
+                <div class="stat-item">
+                    <h3>60%</h3>
+                    <p>Faster Hiring Process</p>
+                </div>
+                <div class="stat-item">
+                    <h3>1000+</h3>
+                    <p>AI-Powered Matches</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="padding: 80px 0; background: #1f2937; color: white;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 2rem;">🚀 Advanced Placement Portal</h2>
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 1.1rem; margin-bottom: 1rem;">
+                    This advanced Placement Portal showcases cutting-edge AI features for modern recruitment.
+                </p>
+                <p style="font-size: 1.1rem; margin-bottom: 2rem;">
+                    Built with React.js, Node.js, AI algorithms, and real-time technologies.
+                </p>
+                <div style="background: #374151; padding: 2rem; border-radius: 12px;">
+                    <h3 style="margin-bottom: 1rem; color: #3b82f6;">🤖 AI-Powered Features</h3>
+                    <ul style="text-align: left; max-width: 500px; margin: 0 auto;">
+                        <li>✅ AI Resume Parsing & Skill Extraction</li>
+                        <li>✅ Advanced Job Filtering & Search</li>
+                        <li>✅ Intelligent Matchmaking Algorithm</li>
+                        <li>✅ Real-time Smart Notifications</li>
+                        <li>✅ Skill-based Job Recommendations</li>
+                        <li>✅ Automated Profile Matching</li>
+                        <li>✅ Predictive Analytics</li>
+                        <li>✅ Machine Learning Optimization</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <script>
+        // Global variables
+        let parsedResumeData = {};
+        let currentUser = null;
+        let mockJobs = [
+            { id: 1, title: "Senior Software Engineer", company: "TechCorp", location: "San Francisco", type: "Full Time", skills: ["JavaScript", "React", "Node.js"], experience: "Senior", salary: "120000+" },
+            { id: 2, title: "Frontend Developer", company: "StartupXYZ", location: "Remote", type: "Full Time", skills: ["JavaScript", "React", "CSS"], experience: "Mid", salary: "80000-120000" },
+            { id: 3, title: "Python Developer", company: "DataTech", location: "New York", type: "Full Time", skills: ["Python", "Django", "SQL"], experience: "Mid", salary: "80000-120000" },
+            { id: 4, title: "React Intern", company: "WebDev Inc", location: "Remote", type: "Internship", skills: ["JavaScript", "React"], experience: "Entry", salary: "0-50000" },
+            { id: 5, title: "Full Stack Developer", company: "Innovation Labs", location: "Austin", type: "Full Time", skills: ["JavaScript", "React", "Node.js", "Python"], experience: "Senior", salary: "120000+" }
+        ];
+
+        // Data persistence using localStorage
+        let userProfiles = JSON.parse(localStorage.getItem('userProfiles')) || [];
+        let uploadedResumes = JSON.parse(localStorage.getItem('uploadedResumes')) || [];
+        let jobApplications = JSON.parse(localStorage.getItem('jobApplications')) || [];
+        let postedJobs = JSON.parse(localStorage.getItem('postedJobs')) || [];
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('userProfiles', JSON.stringify(userProfiles));
+            localStorage.setItem('uploadedResumes', JSON.stringify(uploadedResumes));
+            localStorage.setItem('jobApplications', JSON.stringify(jobApplications));
+            localStorage.setItem('postedJobs', JSON.stringify(postedJobs));
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        // Load data from localStorage
+        function loadData() {
+            userProfiles = JSON.parse(localStorage.getItem('userProfiles')) || [];
+            uploadedResumes = JSON.parse(localStorage.getItem('uploadedResumes')) || [];
+            jobApplications = JSON.parse(localStorage.getItem('jobApplications')) || [];
+            postedJobs = JSON.parse(localStorage.getItem('postedJobs')) || [];
+            users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            // Make sure posted jobs are visible in filtering alongside sample jobs
+            try {
+                const existingIds = new Set(mockJobs.map(j => j.id));
+                postedJobs.forEach(j => { if (!existingIds.has(j.id)) mockJobs.push(j); });
+            } catch (e) { /* ignore */ }
+        }
+
+        // Responsive demo function
+        function toggleResponsiveDemo() {
+            const demo = document.querySelector('.demo-section');
+            demo.style.maxWidth = demo.style.maxWidth === '100%' ? '1200px' : '100%';
+            demo.style.padding = demo.style.padding === '20px' ? '80px 0' : '20px';
+            
+            showNotification('🔄 Responsive demo toggled! Try resizing your browser window.', 'success');
+        }
+
+        // Update the showTab function to handle all tabs
+        function showTab(tabName, evt) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+            
+            // Add active class to clicked button if available
+            if (evt && evt.target) {
+                evt.target.classList.add('active');
+            }
+            
+            if (tabName === 'profiles') {
+                displayProfiles(userProfiles);
+            }
+            if (tabName === 'postjob') {
+                displayPostedJobs();
+            }
+            if (tabName === 'applications') {
+                if (currentUser && currentUser.type === 'company') {
+                    displayCompanyApplications();
+                } else {
+                    displayApplications(jobApplications);
+                }
+            }
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                // Simulate AI parsing
+                simulateResumeParsing(file);
+            }
+        }
+
+        function simulateResumeParsing(file) {
+            // Show loading
+            const preview = document.getElementById('resumePreview');
+            const parsedData = document.getElementById('parsedData');
+            
+            preview.classList.remove('hidden');
+            parsedData.innerHTML = '<div class="loading"></div> Parsing resume...';
+            
+            // Simulate AI processing delay
+            setTimeout(() => {
+                // Mock parsed data based on filename
+                const mockSkills = ["JavaScript", "Python", "React", "Node.js", "MongoDB", "Git"];
+                const mockExperience = "3 years of web development experience";
+                const mockEducation = "Bachelor's in Computer Science";
+                
+                parsedData.innerHTML = `
+                    <p><strong>📚 Education:</strong> ${mockEducation}</p>
+                    <p><strong>💼 Experience:</strong> ${mockExperience}</p>
+                    <p><strong>🛠️ Skills Detected:</strong> ${mockSkills.join(', ')}</p>
+                    <p><strong>📊 Confidence Score:</strong> 95%</p>
+                    <p><strong>📁 File:</strong> ${file.name}</p>
+                `;
+                
+                // Store parsed data
+                parsedResumeData = {
+                    skills: mockSkills,
+                    experience: mockExperience,
+                    education: mockEducation,
+                    confidence: 95,
+                    fileName: file.name,
+                    uploadDate: new Date().toLocaleString()
+                };
+            }, 2000);
+        }
+
+        function handleResumeUpload(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            if (Object.keys(parsedResumeData).length === 0) {
+                showNotification('Please upload and parse a resume first!', 'error');
+                return;
+            }
+            
+            // Create user profile with resume data
+            const userProfile = {
+                id: Date.now(),
+                name: data.name,
+                email: data.email,
+                ...parsedResumeData,
+                createdAt: new Date().toLocaleString()
+            };
+            
+            // Save to localStorage
+            userProfiles.push(userProfile);
+            uploadedResumes.push({
+                id: Date.now(),
+                fileName: parsedResumeData.fileName,
+                parsedData: parsedResumeData,
+                uploadDate: new Date().toLocaleString()
+            });
+            saveData();
+            
+            showNotification('🎉 Profile created successfully! Data saved to local storage.', 'success');
+            
+            // Show data storage info
+            setTimeout(() => {
+                showNotification('💾 Data is now persistent - refresh the page to see it stays!', 'success');
+            }, 2000);
+        }
+
+        function searchJobs() {
+            const title = document.getElementById('jobTitle').value.toLowerCase();
+            const location = document.getElementById('location').value.toLowerCase();
+            const type = document.getElementById('jobType').value;
+            const skills = document.getElementById('skills').value.toLowerCase();
+            const experience = document.getElementById('experience').value;
+            const salary = document.getElementById('salary').value;
+            
+            // Filter jobs
+            const filtered = mockJobs.filter(job => {
+                return (!title || job.title.toLowerCase().includes(title)) &&
+                       (!location || job.location.toLowerCase().includes(location)) &&
+                       (!type || job.type === type) &&
+                       (!skills || job.skills.some(skill => skill.toLowerCase().includes(skills))) &&
+                       (!experience || job.experience === experience) &&
+                       (!salary || job.salary === salary);
+            });
+            
+            displayFilteredJobs(filtered);
+        }
+
+        function displayFilteredJobs(jobs) {
+            const results = document.getElementById('jobResults');
+            const container = document.getElementById('filteredJobs');
+            
+            if (jobs.length === 0) {
+                container.innerHTML = '<p style="color: #6b7280; text-align: center;">No jobs match your criteria. Try adjusting your filters!</p>';
+            } else {
+                container.innerHTML = jobs.map(job => `
+                    <div class="match-card">
+                        <h4>${job.title}</h4>
+                        <p><strong>Company:</strong> ${job.company} | <strong>Location:</strong> ${job.location}</p>
+                        <p><strong>Type:</strong> ${job.type} | <strong>Experience:</strong> ${job.experience}</p>
+                        <p><strong>Skills:</strong> ${job.skills.join(', ')}</p>
+                        <button class="btn btn-primary" onclick="applyToJob(${job.id})" style="margin-top: 0.5rem;">Apply Now</button>
+                    </div>
+                `).join('');
+            }
+            
+            results.classList.remove('hidden');
+        }
+
+        function applyToJob(jobId) {
+            if (!currentUser || currentUser.type !== 'student') {
+                showNotification('Please login as a student to apply for jobs!', 'error');
+                return;
+            }
+            
+            const job = mockJobs.find(j => j.id === jobId) || postedJobs.find(j => j.id === jobId);
+            if (job) {
+                const application = {
+                    id: Date.now(),
+                    jobId: jobId,
+                    jobTitle: job.title,
+                    company: job.company,
+                    applicantEmail: currentUser.email,
+                    applicantName: currentUser.name,
+                    appliedAt: new Date().toLocaleString(),
+                    status: 'Applied'
+                };
+                
+                jobApplications.push(application);
+                saveData();
+                
+                showNotification(`✅ Applied to ${job.title} at ${job.company}!`, 'success');
+            }
+        }
+
+        function runMatchmaking() {
+            const skills = document.getElementById('userSkills').value.split(',').map(s => s.trim());
+            const experience = document.getElementById('userExperience').value;
+            const location = document.getElementById('userLocation').value.toLowerCase();
+            
+            // Calculate match scores
+            const matches = mockJobs.map(job => {
+                let score = 0;
+                
+                // Skill matching (40% weight)
+                const skillMatches = skills.filter(skill => 
+                    job.skills.some(jobSkill => jobSkill.toLowerCase().includes(skill.toLowerCase()))
+                );
+                score += (skillMatches.length / skills.length) * 40;
+                
+                // Experience matching (30% weight)
+                if (job.experience === experience) score += 30;
+                else if (experience === 'Entry' && job.experience === 'Mid') score += 20;
+                else if (experience === 'Mid' && job.experience === 'Senior') score += 20;
+                
+                // Location matching (20% weight)
+                if (location && (job.location.toLowerCase().includes(location) || job.location === 'Remote')) {
+                    score += 20;
+                }
+                
+                // Company reputation bonus (10% weight)
+                score += 10;
+                
+                return { ...job, matchScore: Math.round(score) };
+            }).sort((a, b) => b.matchScore - a.matchScore);
+            
+            displayMatches(matches);
+        }
+
+        function displayMatches(matches) {
+            const results = document.getElementById('matchResults');
+            const container = document.getElementById('aiMatches');
+            
+            container.innerHTML = matches.map(job => `
+                <div class="match-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <h4>${job.title}</h4>
+                        <span class="match-score">${job.matchScore}% Match</span>
+                    </div>
+                    <p><strong>Company:</strong> ${job.company} | <strong>Location:</strong> ${job.location}</p>
+                    <p><strong>Type:</strong> ${job.type} | <strong>Experience:</strong> ${job.experience}</p>
+                    <p><strong>Skills:</strong> ${job.skills.join(', ')}</p>
+                    <button class="btn btn-primary" onclick="applyToJob(${job.id})" style="margin-top: 0.5rem;">Apply Now</button>
+                </div>
+            `).join('');
+            
+            results.classList.remove('hidden');
+        }
+
+        function testNotifications() {
+            const newJobs = document.getElementById('newJobs').checked;
+            const updates = document.getElementById('applicationUpdates').checked;
+            const skillMatches = document.getElementById('skillMatches').checked;
+            
+            const history = document.getElementById('notificationHistory');
+            const timestamp = new Date().toLocaleString();
+            
+            let notifications = [];
+            
+            if (newJobs) {
+                notifications.push(`🔔 [${timestamp}] New Senior Developer position at TechCorp matches your skills!`);
+            }
+            
+            if (updates) {
+                notifications.push(`📧 [${timestamp}] Your application at StartupXYZ has been reviewed!`);
+            }
+            
+            if (skillMatches) {
+                notifications.push(`🎯 [${timestamp}] 3 new opportunities found based on your React skills!`);
+            }
+            
+            if (notifications.length > 0) {
+                history.innerHTML = notifications.map(n => `<p style="margin-bottom: 0.5rem;">${n}</p>`).join('') + history.innerHTML;
+                
+                // Show real-time notification
+                showNotification('🔔 New notifications received!', 'success');
+            }
+        }
+
+        function showNotification(message, type = 'success') {
+            const container = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            container.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => notification.classList.add('show'), 100);
+            
+            // Hide and remove after 5 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+
+        // Add data storage info section
+        function showDataStorageInfo() {
+            const info = document.createElement('div');
+            info.innerHTML = `
+                <div style="background: #e0f2fe; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #3b82f6;">
+                    <h4 style="color: #1e40af; margin-bottom: 0.5rem;">💾 Data Storage Information</h4>
+                    <p style="margin-bottom: 0.5rem;"><strong>User Profiles:</strong> ${userProfiles.length} stored</p>
+                    <p style="margin-bottom: 0.5rem;"><strong>Uploaded Resumes:</strong> ${uploadedResumes.length} stored</p>
+                    <p style="margin-bottom: 0.5rem;"><strong>Job Applications:</strong> ${jobApplications.length} stored</p>
+                    <p style="font-size: 0.875rem; color: #6b7280;">Data is stored in your browser's localStorage and persists between sessions.</p>
+                </div>
+            `;
+            
+            // Add to resume tab
+            const resumeTab = document.getElementById('resume-tab');
+            const existingInfo = resumeTab.querySelector('[data-storage-info]');
+            if (!existingInfo) {
+                info.setAttribute('data-storage-info', 'true');
+                resumeTab.appendChild(info);
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Initialize with some demo data and show storage info
+        window.addEventListener('load', () => {
+            loadData(); // Load saved data
+            showDataStorageInfo(); // Show storage info
+            
+            // Add sample profiles if none exist
+            if (userProfiles.length === 0) {
+                addSampleProfiles();
+            }
+            
+            // Simulate some initial notifications
+            setTimeout(() => {
+                showNotification('🚀 Welcome to the Advanced Placement Portal!', 'success');
+            }, 1000);
+        });
+
+        // Add sample profiles for demonstration
+        function addSampleProfiles() {
+            const sampleProfiles = [
+                {
+                    id: Date.now() + 1,
+                    name: "Sarah Johnson",
+                    email: "sarah.johnson@email.com",
+                    skills: ["JavaScript", "React", "Node.js", "MongoDB"],
+                    experience: "3 years of web development experience",
+                    education: "Bachelor's in Computer Science",
+                    confidence: 95,
+                    fileName: "sarah_resume.pdf",
+                    uploadDate: new Date(Date.now() - 86400000).toLocaleString(),
+                    createdAt: new Date(Date.now() - 86400000).toLocaleString()
+                },
+                {
+                    id: Date.now() + 2,
+                    name: "Michael Chen",
+                    email: "michael.chen@email.com",
+                    skills: ["Python", "Django", "SQL", "Machine Learning"],
+                    experience: "5 years of backend development experience",
+                    education: "Master's in Software Engineering",
+                    confidence: 92,
+                    fileName: "michael_resume.pdf",
+                    uploadDate: new Date(Date.now() - 172800000).toLocaleString(),
+                    createdAt: new Date(Date.now() - 172800000).toLocaleString()
+                },
+                {
+                    id: Date.now() + 3,
+                    name: "Emily Rodriguez",
+                    email: "emily.rodriguez@email.com",
+                    skills: ["UI/UX Design", "Figma", "Adobe Creative Suite", "HTML/CSS"],
+                    experience: "2 years of design experience",
+                    education: "Bachelor's in Graphic Design",
+                    confidence: 88,
+                    fileName: "emily_resume.pdf",
+                    uploadDate: new Date(Date.now() - 259200000).toLocaleString(),
+                    createdAt: new Date(Date.now() - 259200000).toLocaleString()
+                }
+            ];
+            
+            userProfiles.push(...sampleProfiles);
+            saveData();
+            showNotification('📚 Sample profiles added for demonstration!', 'success');
+        }
+
+        // Profile management functions
+        function searchProfiles() {
+            const searchTerm = document.getElementById('profileSearch').value.toLowerCase();
+            const skillFilter = document.getElementById('skillFilter').value.toLowerCase();
+            const experienceFilter = document.getElementById('experienceFilter').value;
+            const educationFilter = document.getElementById('educationFilter').value;
+            
+            // Filter profiles based on criteria
+            const filteredProfiles = userProfiles.filter(profile => {
+                const matchesSearch = !searchTerm || 
+                    profile.name.toLowerCase().includes(searchTerm) || 
+                    profile.email.toLowerCase().includes(searchTerm);
+                
+                const matchesSkills = !skillFilter || 
+                    profile.skills.some(skill => skill.toLowerCase().includes(skillFilter));
+                
+                const matchesExperience = !experienceFilter || 
+                    profile.experience && profile.experience.includes(experienceFilter);
+                
+                const matchesEducation = !educationFilter || 
+                    profile.education && profile.education.includes(educationFilter);
+                
+                return matchesSearch && matchesSkills && matchesExperience && matchesEducation;
+            });
+            
+            displayProfiles(filteredProfiles);
+        }
+
+        function clearProfileFilters() {
+            document.getElementById('profileSearch').value = '';
+            document.getElementById('skillFilter').value = '';
+            document.getElementById('experienceFilter').value = '';
+            document.getElementById('educationFilter').value = '';
+            
+            // Show all profiles
+            displayProfiles(userProfiles);
+        }
+
+        function displayProfiles(profiles) {
+            const container = document.getElementById('profilesContainer');
+            
+            if (profiles.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: #6b7280;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">👥</div>
+                        <h4>No profiles found</h4>
+                        <p>Try adjusting your search criteria or create a new profile!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = profiles.map(profile => `
+                <div class="match-card" style="margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                        <div>
+                            <h4 style="color: #1f2937; margin-bottom: 0.5rem;">${profile.name}</h4>
+                            <p style="color: #6b7280; margin-bottom: 0.5rem;">📧 ${profile.email}</p>
+                            <p style="color: #6b7280; margin-bottom: 0.5rem;">📅 Created: ${profile.createdAt}</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <span style="background: #10b981; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">
+                                ${profile.confidence}% Match
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                        <div>
+                            <h5 style="color: #374151; margin-bottom: 0.5rem;">📚 Education</h5>
+                            <p style="color: #6b7280;">${profile.education || 'Not specified'}</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #374151; margin-bottom: 0.5rem;">💼 Experience</h5>
+                            <p style="color: #6b7280;">${profile.experience || 'Not specified'}</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h5 style="color: #374151; margin-bottom: 0.5rem;">🛠️ Skills</h5>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                            ${profile.skills.map(skill => `
+                                <span style="background: #e0f2fe; color: #1e40af; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">
+                                    ${skill}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button onclick="viewProfileDetails(${profile.id})" class="btn btn-secondary" style="font-size: 0.875rem;">
+                                👁️ View Details
+                            </button>
+                            <button onclick="editProfile(${profile.id})" class="btn btn-primary" style="font-size: 0.875rem;">
+                                ✏️ Edit Profile
+                            </button>
+                            <button onclick="deleteProfile(${profile.id})" class="btn" style="font-size: 0.875rem; background: #ef4444; color: white;">
+                                🗑️ Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function viewProfileDetails(profileId) {
+            const profile = userProfiles.find(p => p.id === profileId);
+            if (profile) {
+                const details = `
+                    <h4>👤 Profile Details: ${profile.name}</h4>
+                    <p><strong>Email:</strong> ${profile.email}</p>
+                    <p><strong>Education:</strong> ${profile.education || 'Not specified'}</p>
+                    <p><strong>Experience:</strong> ${profile.experience || 'Not specified'}</p>
+                    <p><strong>Skills:</strong> ${profile.skills.join(', ')}</p>
+                    <p><strong>Confidence Score:</strong> ${profile.confidence}%</p>
+                    <p><strong>Created:</strong> ${profile.createdAt}</p>
+                    <p><strong>Resume File:</strong> ${profile.fileName || 'Not specified'}</p>
+                `;
+                
+                showNotification('👤 Profile details loaded!', 'success');
+                // You could show this in a modal or expand the profile card
+            }
+        }
+
+        function editProfile(profileId) {
+            const profile = userProfiles.find(p => p.id === profileId);
+            if (profile) {
+                showNotification('✏️ Edit functionality would open a form here!', 'success');
+                // In a real app, this would open an edit form
+            }
+        }
+
+        function deleteProfile(profileId) {
+            if (confirm('Are you sure you want to delete this profile? This action cannot be undone.')) {
+                userProfiles = userProfiles.filter(p => p.id !== profileId);
+                saveData();
+                showNotification('🗑️ Profile deleted successfully!', 'success');
+                
+                // Refresh the profiles display
+                displayProfiles(userProfiles);
+                
+                // Update storage info
+                showDataStorageInfo();
+            }
+        }
+
+        // Job posting function
+        function handleJobPosting(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Create new job posting
+            const newJob = {
+                id: Date.now(),
+                title: data.jobTitle,
+                company: data.companyName,
+                location: data.location,
+                type: data.jobType,
+                experience: data.experienceLevel,
+                salary: data.salaryRange || 'Not specified',
+                skills: data.requiredSkills.split(',').map(skill => skill.trim()),
+                education: data.educationRequirement || 'Any',
+                description: data.jobDescription,
+                contactEmail: data.contactEmail,
+                postedAt: new Date().toLocaleString(),
+                status: 'Active',
+                posterEmail: currentUser && currentUser.email ? currentUser.email : ''
+            };
+            
+            // Add to posted jobs
+            postedJobs.push(newJob);
+            // Also add to mockJobs if missing to make it visible to students immediately
+            if (!mockJobs.find(j => j.id === newJob.id)) {
+                mockJobs.push(newJob);
+            }
+            saveData();
+            
+            showNotification('🎉 Job posted successfully! Students will be notified of this opportunity.', 'success');
+            
+            // Reset form
+            event.target.reset();
+            
+            // Refresh displayed jobs
+            displayPostedJobs();
+        }
+
+        // Display posted jobs
+        function displayPostedJobs() {
+            const container = document.getElementById('postedJobsContainer');
+            
+            if (postedJobs.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: #6b7280;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">💼</div>
+                        <h4>No jobs posted yet</h4>
+                        <p>Post your first job opportunity above!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = postedJobs.map(job => `
+                <div class="match-card" style="margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                        <div>
+                            <h4 style="color: #1f2937; margin-bottom: 0.5rem;">${job.title}</h4>
+                            <p style="color: #6b7280; margin-bottom: 0.5rem;">🏢 ${job.company}</p>
+                            <p style="color: #6b7280; margin-bottom: 0.5rem;">📍 ${job.location} | ${job.type}</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <span style="background: #10b981; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">
+                                ${job.status}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                        <div>
+                            <h5 style="color: #374151; margin-bottom: 0.5rem;">💼 Experience</h5>
+                            <p style="color: #6b7280;">${job.experience}</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #374151; margin-bottom: 0.5rem;">💰 Salary</h5>
+                            <p style="color: #6b7280;">${job.salary}</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #374151; margin-bottom: 0.5rem;">📚 Education</h5>
+                            <p style="color: #6b7280;">${job.education}</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h5 style="color: #374151; margin-bottom: 0.5rem;">🛠️ Required Skills</h5>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                            ${job.skills.map(skill => `
+                                <span style="background: #e0f2fe; color: #1e40af; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">
+                                    ${skill}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 1rem;">
+                        <h5 style="color: #374151; margin-bottom: 0.5rem;">📝 Description</h5>
+                        <p style="color: #6b7280;">${job.description}</p>
+                    </div>
+                    
+                    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="color: #6b7280; font-size: 0.875rem;">
+                                📧 ${job.contactEmail} | 📅 Posted: ${job.postedAt}
+                            </div>
+                            <button onclick="deleteJob(${job.id})" class="btn" style="font-size: 0.875rem; background: #ef4444; color: white;">
+                                🗑️ Remove Job
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Delete job function
+        function deleteJob(jobId) {
+            if (confirm('Are you sure you want to remove this job posting?')) {
+                postedJobs = postedJobs.filter(job => job.id !== jobId);
+                saveData();
+                showNotification('🗑️ Job removed successfully!', 'success');
+                
+                // Refresh displayed jobs
+                displayPostedJobs();
+            }
+        }
+
+        // Applications management functions
+        function searchApplications() {
+            const searchTerm = document.getElementById('appSearch').value.toLowerCase();
+            const statusFilter = document.getElementById('appStatusFilter').value;
+            
+            const filteredApplications = jobApplications.filter(app => {
+                const matchesJobTitle = !searchTerm || app.jobTitle.toLowerCase().includes(searchTerm);
+                const matchesStatus = !statusFilter || app.status === statusFilter;
+                return matchesJobTitle && matchesStatus;
+            });
+            
+            displayApplications(filteredApplications);
+        }
+
+        function clearApplicationFilters() {
+            document.getElementById('appSearch').value = '';
+            document.getElementById('appStatusFilter').value = '';
+            displayApplications(jobApplications); // Show all applications
+        }
+
+        function displayApplications(applications) {
+            const container = document.getElementById('applicationsContainer');
+            const approvedBox = document.getElementById('approvedOffers');
+            const approvedContainer = document.getElementById('approvedOffersContainer');
+            
+            // Student-only: show approved offers
+            if (currentUser && currentUser.type === 'student') {
+                const myApps = applications.filter(a => a.applicantEmail === currentUser.email);
+                const approved = myApps.filter(a => a.status === 'Accepted');
+                if (approved.length > 0) {
+                    approvedBox.style.display = 'block';
+                    approvedContainer.innerHTML = approved.map(a => `
+                        <div class="match-card" style="margin-bottom: 0.75rem;">
+                            <div style="display:flex; justify-content: space-between;">
+                                <div>
+                                    <strong>${a.jobTitle}</strong> at ${a.company}
+                                    <div style="color:#16a34a; font-size: 0.875rem;">Approved on ${a.updatedAt || a.appliedAt}</div>
+                                </div>
+                                <span style="background:#22c55e; color:#fff; padding:2px 8px; border-radius: 12px; font-size: 0.75rem;">Accepted</span>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    approvedBox.style.display = 'none';
+                    approvedContainer.innerHTML = '';
+                }
+                // Keep only my applications in main list
+                applications = myApps;
+            } else {
+                // Company view: hide approved box
+                if (approvedBox) approvedBox.style.display = 'none';
+                if (approvedContainer) approvedContainer.innerHTML = '';
+            }
+            
+            if (applications.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: #6b7280;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+                        <h4>No applications found</h4>
+                        <p>Try adjusting your search criteria or apply for a job!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = applications.map(app => {
+                const job = mockJobs.find(j => j.id === app.jobId) || postedJobs.find(j => j.id === app.jobId);
+                return `
+                    <div class="match-card" style="margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                            <div>
+                                <h4 style="color: #1f2937; margin-bottom: 0.5rem;">${app.jobTitle}</h4>
+                                <p style="color: #6b7280; margin-bottom: 0.5rem;">🏢 ${job ? job.company : app.company || 'N/A'}</p>
+                                <p style="color: #6b7280; margin-bottom: 0.5rem;">📅 ${currentUser?.type==='student' ? 'Applied' : 'Received'}: ${app.appliedAt}</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <span style="background: ${app.status === 'Applied' ? '#10b981' : app.status === 'Interviewing' ? '#3b82f6' : app.status === 'Rejected' ? '#ef4444' : '#10b981'}; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">
+                                    ${app.status}
+                                </span>
+                            </div>
+                        </div>
+                        
+                        ${job ? `
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                            <div>
+                                <h5 style="color: #374151; margin-bottom: 0.5rem;">💼 Experience</h5>
+                                <p style="color: #6b7280;">${job.experience}</p>
+                            </div>
+                            <div>
+                                <h5 style="color: #374151; margin-bottom: 0.5rem;">💰 Salary</h5>
+                                <p style="color: #6b7280;">${job.salary}</p>
+                            </div>
+                            <div>
+                                <h5 style="color: #374151; margin-bottom: 0.5rem;">📚 Education</h5>
+                                <p style="color: #6b7280;">${job.education || 'Any'}</p>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h5 style="color: #374151; margin-bottom: 0.5rem;">🛠️ Required Skills</h5>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                ${job.skills.map(skill => `
+                                    <span style="background: #e0f2fe; color: #1e40af; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">
+                                        ${skill}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>` : ''}
+                        
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div style="color: #6b7280; font-size: 0.875rem;">
+                                    ${currentUser?.type==='student' ? `📧 ${job?.contactEmail || ''}` : `👤 ${app.applicantName || app.applicantEmail || ''}`}  |  📅 ${app.appliedAt}
+                                </div>
+                                ${currentUser && currentUser.type === 'student' ? `
+                                <button onclick="withdrawApplication(${app.id})" class="btn" style="font-size: 0.875rem; background: #ef4444; color: white;">
+                                    🗑️ Withdraw Application
+                                </button>` : `
+                                <div style="display:flex; gap: 0.5rem;">
+                                    <button onclick="updateApplicationStatus(${app.id}, 'Interviewing')" class="btn btn-primary" style="font-size: 0.875rem;">📞 Interview</button>
+                                    <button onclick="updateApplicationStatus(${app.id}, 'Accepted')" class="btn" style="font-size: 0.875rem; background: #10b981; color: white;">✅ Approve</button>
+                                    <button onclick="updateApplicationStatus(${app.id}, 'Rejected')" class="btn" style="font-size: 0.875rem; background: #ef4444; color: white;">❌ Reject</button>
+                                </div>`}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function withdrawApplication(applicationId) {
+            if (confirm('Are you sure you want to withdraw this application?')) {
+                jobApplications = jobApplications.filter(app => app.id !== applicationId);
+                saveData();
+                showNotification('🗑️ Application withdrawn successfully!', 'success');
+                displayApplications(jobApplications); // Refresh the list
+            }
+        }
+
+        // Login system (updated with password)
+        function login() {
+            const userType = document.getElementById('userType').value;
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!userType || !email || !password) {
+                showNotification('Please select user type and enter email/password!', 'error');
+                return;
+            }
+            
+            // Find user and verify password
+            let user = users.find(u => u.email === email && u.type === userType);
+            if (!user || user.password !== password) {
+                showNotification('Invalid credentials. Please check email/password.', 'error');
+                return;
+            }
+            
+            currentUser = user;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            updateLoginUI();
+            showUserSpecificTabs();
+            startRealtime();
+        }
+
+        function hideTabsCompletely() {
+            const tabsBar = document.querySelector('.demo-tabs');
+            const tabButtons = document.querySelectorAll('.demo-tabs .tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            if (tabsBar) tabsBar.style.display = 'none';
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            tabContents.forEach(tab => tab.classList.add('hidden'));
+        }
+
+        function hideNonAdminSections() {
+            // no-op: revert admin-only hiding
+        }
+        function showNonAdminSections() {
+            // no-op: revert admin-only hiding
+        }
+
+        function showUserSpecificTabs() {
+            const tabsBar = document.querySelector('.demo-tabs');
+            const tabButtons = document.querySelectorAll('.demo-tabs .tab-btn');
+            const quickPostBtn = document.getElementById('quickPostJob');
+            const companyFilters = document.getElementById('companyFilters');
+            const adminTabBtn = Array.from(tabButtons).find(b => b.textContent.toLowerCase().includes('admin'));
+            
+            if (!currentUser) {
+                hideTabsCompletely();
+                if (quickPostBtn) quickPostBtn.style.display = 'none';
+                if (companyFilters) companyFilters.style.display = 'none';
+                if (adminTabBtn) adminTabBtn.style.display = 'none';
+                return;
+            }
+            
+            if (tabsBar) tabsBar.style.display = 'flex';
+            tabButtons.forEach(btn => { btn.style.display = 'none'; btn.classList.remove('active'); });
+            
+            if (currentUser.type === 'student') {
+                if (quickPostBtn) quickPostBtn.style.display = 'none';
+                if (companyFilters) companyFilters.style.display = 'none';
+                if (adminTabBtn) adminTabBtn.style.display = 'none';
+                tabButtons.forEach(btn => {
+                    const t = btn.textContent.toLowerCase();
+                    if (t.includes('resume parser') || t.includes('job filtering') || t.includes('applications')) {
+                        btn.style.display = 'inline-flex';
+                    }
+                });
+                showTab('resume');
+            } else if (currentUser.type === 'company') {
+                if (quickPostBtn) quickPostBtn.style.display = 'inline-flex';
+                if (companyFilters) companyFilters.style.display = 'inline-flex';
+                if (adminTabBtn) adminTabBtn.style.display = 'none';
+                tabButtons.forEach(btn => {
+                    const t = btn.textContent.toLowerCase();
+                    if (t.includes('post job') || t.includes('applications')) {
+                        btn.style.display = 'inline-flex';
+                    }
+                });
+                populateCompanyJobFilter();
+                showTab('applications');
+            } else if (currentUser.type === 'admin') {
+                if (quickPostBtn) quickPostBtn.style.display = 'none';
+                if (companyFilters) companyFilters.style.display = 'none';
+                if (adminTabBtn) adminTabBtn.style.display = 'inline-flex';
+                tabButtons.forEach(btn => {
+                    const t = btn.textContent.toLowerCase();
+                    if (t.includes('admin')) btn.style.display = 'inline-flex';
+                });
+                renderAdminDashboard();
+                showTab('admin');
+            }
+        }
+
+        function populateCompanyJobFilter() {
+            const select = document.getElementById('companyJobFilter');
+            if (!select) return;
+            const myJobs = postedJobs.filter(j => j.posterEmail === (currentUser && currentUser.email));
+            select.innerHTML = `<option value="">All My Jobs</option>` + myJobs.map(j => `<option value="${j.id}">${j.title}</option>`).join('');
+        }
+
+        // Company applications view with filter
+        function displayCompanyApplications() {
+            const container = document.getElementById('applicationsContainer');
+            const selectedJobId = document.getElementById('companyJobFilter')?.value;
+            
+            const companyApps = jobApplications.filter(app => {
+                const job = postedJobs.find(j => j.id === app.jobId && j.posterEmail === (currentUser && currentUser.email));
+                if (!job) return false;
+                if (selectedJobId && String(app.jobId) !== String(selectedJobId)) return false;
+                return true;
+            });
+            
+            if (companyApps.length === 0) {
+                const myJobs = postedJobs.filter(j => j.posterEmail === (currentUser && currentUser.email));
+                container.innerHTML = myJobs.length === 0 ? `
+                    <div style="text-align: center; padding: 2rem; color: #6b7280;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📭</div>
+                        <h4>No jobs posted yet</h4>
+                        <p>Post your first job to start receiving applications.</p>
+                        <button class="btn btn-primary" onclick="showTab('postjob', event)" style="margin-top: 0.75rem;">🏢 Post New Job</button>
+                    </div>
+                ` : `
+                    <div style="text-align: center; padding: 2rem; color: #6b7280;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📃</div>
+                        <h4>No applications yet</h4>
+                        <p>Share your job link and check back later.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = companyApps.map(app => {
+                const job = postedJobs.find(j => j.id === app.jobId);
+                const applicant = userProfiles.find(p => p.email === app.applicantEmail);
+                return `
+                    <div class="match-card" style="margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                            <div>
+                                <h4 style="color: #1f2937; margin-bottom: 0.5rem;">${app.jobTitle}</h4>
+                                <p style="color: #6b7280; margin-bottom: 0.5rem;">👤 Applicant: ${applicant ? applicant.name : app.applicantEmail}</p>
+                                <p style="color: #6b7280; margin-bottom: 0.5rem;">📅 Applied: ${app.appliedAt}</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <span style="background: ${app.status === 'Applied' ? '#10b981' : app.status === 'Interviewing' ? '#3b82f6' : app.status === 'Rejected' ? '#ef4444' : '#10b981'}; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">${app.status}</span>
+                            </div>
+                        </div>
+                        ${applicant ? `
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                            <div><h5 style="color: #374151; margin-bottom: 0.5rem;">📚 Education</h5><p style="color: #6b7280;">${applicant.education || 'Not specified'}</p></div>
+                            <div><h5 style="color: #374151; margin-bottom: 0.5rem;">💼 Experience</h5><p style="color: #6b7280;">${applicant.experience || 'Not specified'}</p></div>
+                            <div><h5 style="color: #374151; margin-bottom: 0.5rem;">📧 Contact</h5><p style="color: #6b7280;">${applicant.email}</p></div>
+                        </div>
+                        <div>
+                            <h5 style="color: #374151; margin-bottom: 0.5rem;">🛠️ Skills</h5>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">${applicant.skills.map(s => `<span style=\"background:#e0f2fe;color:#1e40af;padding:0.25rem 0.5rem;border-radius:4px;font-size:0.875rem;\">${s}</span>`).join('')}</div>
+                        </div>` : ''}
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; display:flex; gap: 0.5rem;">
+                            <button onclick="updateApplicationStatus(${app.id}, 'Interviewing')" class="btn btn-primary" style="font-size: 0.875rem;">📞 Interview</button>
+                            <button onclick="updateApplicationStatus(${app.id}, 'Accepted')" class="btn" style="font-size: 0.875rem; background: #10b981; color: white;">✅ Approve</button>
+                            <button onclick="updateApplicationStatus(${app.id}, 'Rejected')" class="btn" style="font-size: 0.875rem; background: #ef4444; color: white;">❌ Reject</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateLoginUI();
+            showNotification('👋 Logged out successfully!', 'success');
+            
+            // Return to landing only
+            hideTabsCompletely();
+            if (typeof window !== 'undefined') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function updateLoginUI() {
+            const loginForm = document.getElementById('loginForm');
+            const userInfo = document.getElementById('userInfo');
+            const userDisplay = document.getElementById('userDisplay');
+            const userSection = document.getElementById('userSection');
+            const logoutBtn = document.getElementById('logoutBtn');
+            
+            if (currentUser) {
+                if (userSection) userSection.style.display = 'flex';
+                if (loginForm) loginForm.style.display = 'none';
+                if (userInfo) userInfo.style.display = 'flex';
+                if (userDisplay) userDisplay.textContent = `${currentUser.type === 'student' ? '👨‍🎓' : '🏢'} ${currentUser.name} (${currentUser.email})`;
+                if (logoutBtn) {
+                    logoutBtn.classList.remove('btn-secondary');
+                    logoutBtn.style.background = '#ef4444';
+                    logoutBtn.style.color = '#ffffff';
+                }
+            } else {
+                if (userSection) userSection.style.display = 'flex';
+                if (loginForm) loginForm.style.display = 'flex';
+                if (userInfo) userInfo.style.display = 'none';
+                if (logoutBtn) {
+                    logoutBtn.classList.add('btn-secondary');
+                    logoutBtn.style.background = '';
+                    logoutBtn.style.color = '';
+                }
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                loadData();
+                // Always start logged out
+                localStorage.removeItem('currentUser');
+                currentUser = null;
+                updateLoginUI();
+                hideTabsCompletely();
+            } catch (e) {
+                updateLoginUI();
+                hideTabsCompletely();
+            }
+        });
+
+        function updateApplicationStatus(applicationId, newStatus) {
+            const app = jobApplications.find(a => a.id === applicationId);
+            if (app) {
+                app.status = newStatus;
+                app.updatedAt = new Date().toLocaleString();
+                saveData();
+                
+                showNotification(`📋 Application status updated to: ${newStatus}`, 'success');
+                
+                // Refresh the display
+                if (currentUser && currentUser.type === 'company') {
+                    displayCompanyApplications();
+                } else {
+                    displayApplications(jobApplications);
+                }
+            }
+        }
+
+        function toggleRegisterFields() {
+            const isNew = document.getElementById('isNewUser').checked;
+            document.getElementById('registerName').style.display = isNew ? 'inline-flex' : 'none';
+            document.getElementById('registerBtn').style.display = isNew ? 'inline-flex' : 'none';
+        }
+
+        function register() {
+            const userType = document.getElementById('userType').value;
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const name = document.getElementById('registerName').value || (userType === 'student' ? 'Student User' : 'Company User');
+            
+            if (!userType || !email || !password) {
+                showNotification('Please select user type, enter email and password.', 'error');
+                return;
+            }
+            if (users.find(u => u.email === email)) {
+                showNotification('An account with this email already exists.', 'error');
+                return;
+            }
+            const user = {
+                id: Date.now(),
+                email,
+                password, // demo only
+                type: userType,
+                name,
+                createdAt: new Date().toLocaleString()
+            };
+            users.push(user);
+            saveData();
+            showNotification('🎉 Registration successful! You can now log in.', 'success');
+            document.getElementById('isNewUser').checked = false;
+            toggleRegisterFields();
+        }
+
+        let realtimeTimer = null;
+        function startRealtime() {
+            if (realtimeTimer) clearInterval(realtimeTimer);
+            realtimeTimer = setInterval(() => {
+                // Pull latest from localStorage to simulate realtime
+                loadData();
+                const activeTab = document.querySelector('.demo-tabs .tab-btn.active');
+                const tabName = activeTab ? activeTab.textContent.toLowerCase() : '';
+                if (tabName.includes('applications')) {
+                    if (currentUser?.type === 'company') {
+                        displayCompanyApplications();
+                    } else if (currentUser?.type === 'student') {
+                        displayApplications(jobApplications);
+                    }
+                } else if (tabName.includes('post job')) {
+                    displayPostedJobs();
+                } else if (tabName.includes('job filtering')) {
+                    // if you have a render function, call it
+                }
+            }, 5000);
+        }
+
+        // Auth Modal controls
+        let authMode = 'login'; // or 'register'
+        function openAuthModal(mode) {
+            authMode = mode || 'login';
+            const modal = document.getElementById('authModal');
+            const content = document.getElementById('authModalContent');
+            modal.style.display = 'block';
+            requestAnimationFrame(() => content.classList.add('open'));
+            document.getElementById('authTitle').textContent = authMode === 'login' ? 'Login' : 'Register';
+            document.getElementById('authPrimaryBtn').textContent = authMode === 'login' ? 'Login' : 'Create Account';
+            document.getElementById('authSecondaryBtn').textContent = authMode === 'login' ? 'Register' : 'Back to Login';
+            document.getElementById('authHint').textContent = authMode === 'login' ? 'New user? Click Register' : 'Already have an account? Back to Login';
+            document.getElementById('authName').style.display = authMode === 'register' ? 'block' : 'none';
+            // reset inputs
+            document.getElementById('authUserType').value = '';
+            document.getElementById('authName').value = '';
+            document.getElementById('authEmail').value = '';
+            document.getElementById('authPassword').value = '';
+        }
+        function closeAuthModal() {
+            const modal = document.getElementById('authModal');
+            const content = document.getElementById('authModalContent');
+            content.classList.remove('open');
+            setTimeout(() => { modal.style.display = 'none'; }, 180);
+        }
+        function switchAuthMode() {
+            if (authMode === 'login') {
+                openAuthModal('register');
+            } else {
+                submitRegister();
+            }
+        }
+
+        // Modal-based register/login
+        function submitLogin() {
+            if (authMode === 'register') {
+                return submitRegister();
+            }
+            const userType = document.getElementById('authUserType').value;
+            const email = document.getElementById('authEmail').value;
+            const password = document.getElementById('authPassword').value;
+            if (!userType || !email || !password) {
+                showNotification('Please select user type and enter email/password!', 'error');
+                return;
+            }
+            const user = users.find(u => u.email === email && u.type === userType);
+            if (!user || user.password !== password) {
+                showNotification('Invalid credentials. Please check email/password.', 'error');
+                return;
+            }
+            currentUser = user;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            updateLoginUI();
+            showUserSpecificTabs();
+            startRealtime();
+            closeAuthModal();
+        }
+        function submitRegister() {
+            const userType = document.getElementById('authUserType').value;
+            const email = document.getElementById('authEmail').value;
+            const password = document.getElementById('authPassword').value;
+            const name = document.getElementById('authName').value || (userType === 'student' ? 'Student User' : 'Company User');
+            if (!userType || !email || !password) {
+                showNotification('Please select user type, enter email and password.', 'error');
+                return;
+            }
+            // Allow same email for different roles; block duplicates only for same type
+            if (users.find(u => u.email === email && u.type === userType)) {
+                showNotification('An account with this email and role already exists.', 'error');
+                return;
+            }
+            const user = { id: Date.now(), email, password, type: userType, name, createdAt: new Date().toLocaleString() };
+            users.push(user);
+            saveData();
+            showNotification('🎉 Registration successful! You are now logged in.', 'success');
+            
+            // Auto-login
+            currentUser = user;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            updateLoginUI();
+            showUserSpecificTabs();
+            startRealtime();
+            
+            // Clear modal fields and close
+            document.getElementById('authUserType').value = '';
+            document.getElementById('authName').value = '';
+            document.getElementById('authEmail').value = '';
+            document.getElementById('authPassword').value = '';
+            closeAuthModal();
+        }
+
+        // Animate modal open/close
+        function openAuthModal(mode) {
+            authMode = mode || 'login';
+            const modal = document.getElementById('authModal');
+            const content = document.getElementById('authModalContent');
+            modal.style.display = 'block';
+            requestAnimationFrame(() => content.classList.add('open'));
+            document.getElementById('authTitle').textContent = authMode === 'login' ? 'Login' : 'Register';
+            document.getElementById('authPrimaryBtn').textContent = authMode === 'login' ? 'Login' : 'Create Account';
+            document.getElementById('authSecondaryBtn').textContent = authMode === 'login' ? 'Register' : 'Back to Login';
+            document.getElementById('authHint').textContent = authMode === 'login' ? 'New user? Click Register' : 'Already have an account? Back to Login';
+            document.getElementById('authName').style.display = authMode === 'register' ? 'block' : 'none';
+            // reset inputs
+            document.getElementById('authUserType').value = '';
+            document.getElementById('authName').value = '';
+            document.getElementById('authEmail').value = '';
+            document.getElementById('authPassword').value = '';
+        }
+        function closeAuthModal() {
+            const modal = document.getElementById('authModal');
+            const content = document.getElementById('authModalContent');
+            content.classList.remove('open');
+            setTimeout(() => { modal.style.display = 'none'; }, 180);
+        }
+
+        // Animate tab content on show
+        const originalShowTab = showTab;
+        showTab = function(tabName, evt) {
+            originalShowTab(tabName, evt);
+            const content = document.getElementById(tabName + '-tab');
+            if (content) {
+                content.classList.remove('animate-slide');
+                void content.offsetWidth; // reflow
+                content.classList.add('animate-slide');
+            }
+        }
+
+        // Subtle entrance for hero/sections on load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.hero, .features, .stats, .match-card').forEach((el, i) => {
+                el.classList.add('animate-fade');
+                el.style.animationDelay = (i * 60) + 'ms';
+            });
+        });
+
+        // On-scroll reveal for cards/sections
+        (function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-slide');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+
+            document.querySelectorAll('.card, .job-card, .match-card, .feature-card, .form-container, .search-filters').forEach(el => {
+                el.classList.add('animate-fade');
+                observer.observe(el);
+            });
+        })();
+
+        // Optional: apply chips to statuses in applications rendering (non-breaking)
+        const originalDisplayApplications = typeof displayApplications === 'function' ? displayApplications : null;
+        if (originalDisplayApplications) {
+            displayApplications = function(apps) {
+                originalDisplayApplications(apps);
+                document.querySelectorAll('#applicationsContainer span').forEach(span => {
+                    const t = span.textContent.trim().toLowerCase();
+                    if (t === 'accepted') { span.classList.add('chip','chip-success'); span.style.background=''; span.style.color=''; }
+                    if (t === 'applied' || t === 'interviewing') { span.classList.add('chip','chip-info'); span.style.background=''; span.style.color=''; }
+                    if (t === 'rejected') { span.classList.add('chip','chip-danger'); span.style.background=''; span.style.color=''; }
+                });
+            }
+        }
+
+        function renderAdminDashboard() {
+            // Counters
+            const totalUsers = users.length;
+            const studentCount = users.filter(u => u.type === 'student').length;
+            const companyCount = users.filter(u => u.type === 'company').length;
+            const jobCount = postedJobs.length;
+            const appCount = jobApplications.length;
+            
+            document.getElementById('adminTotalUsers').textContent = String(totalUsers);
+            document.getElementById('adminStudentCount').textContent = String(studentCount);
+            document.getElementById('adminCompanyCount').textContent = String(companyCount);
+            document.getElementById('adminJobCount').textContent = String(jobCount);
+            document.getElementById('adminAppCount').textContent = String(appCount);
+            
+            // Users table
+            const usersHtml = `
+                <div style="overflow:auto;">
+                    <table style="width:100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="text-align:left; background:#f3f4f6;">
+                                <th style="padding:8px; border-bottom:1px solid #e5e7eb;">Name</th>
+                                <th style="padding:8px; border-bottom:1px solid #e5e7eb;">Email</th>
+                                <th style="padding:8px; border-bottom:1px solid #e5e7eb;">Role</th>
+                                <th style="padding:8px; border-bottom:1px solid #e5e7eb;">Created</th>
+                                <th style="padding:8px; border-bottom:1px solid #e5e7eb;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${users.map(u => `
+                                <tr class="list-row">
+                                    <td style="padding:8px; border-bottom:1px solid #f3f4f6;">${u.name || '-'}</td>
+                                    <td style="padding:8px; border-bottom:1px solid #f3f4f6;">${u.email}</td>
+                                    <td style="padding:8px; border-bottom:1px solid #f3f4f6;">${u.type}</td>
+                                    <td style="padding:8px; border-bottom:1px solid #f3f4f6;">${u.createdAt}</td>
+                                    <td style="padding:8px; border-bottom:1px solid #f3f4f6;">
+                                        ${currentUser && currentUser.id === u.id ? '<span class="chip chip-info">You</span>' : `<button class=\"btn\" style=\"background:#ef4444;color:#fff;font-size:.8rem;\" onclick=\"deleteUserByAdmin(${u.id})\">🗑️ Delete</button>`}
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
+            document.getElementById('adminUsersTable').innerHTML = usersHtml;
+            
+            // Jobs table
+            const jobsHtml = `
+                <div style="overflow:auto;">
+                    <table style="width:100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="text-align:left; background:#f3f4f6;">
+                                <th style="padding:8px; border-bottom:1px solid #e5e7eb;">Title</th>
+                                <th style="padding:8px; border-bottom:1px solid #e5e7eb;">Company</th>
+                                <th style="padding:8px; border-bottom:1px solid #e5e7eb;">Poster</th>
+                                <th style="padding:8px; border-bottom:1px solid #e5e7eb;">Posted</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${postedJobs.map(j => `
+                                <tr class="list-row">
+                                    <td style="padding:8px; border-bottom:1px solid #f3f4f6;">${j.title}</td>
+                                    <td style="padding:8px; border-bottom:1px solid #f3f4f6;">${j.company}</td>
+                                    <td style="padding:8px; border-bottom:1px solid #f3f4f6;">${j.posterEmail || '-'}</td>
+                                    <td style="padding:8px; border-bottom:1px solid #f3f4f6;">${j.postedAt}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
+            document.getElementById('adminJobsTable').innerHTML = jobsHtml;
+            
+            // Applications table
+            const appsHtml = `
+                <div style="overflow:auto;">
+                    <table style="width:100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="text-align:left; background:#f3f4f6;">
+                                <th style="padding:8px; border-bottom:1px solid #e5e7eb;">Job</th>
+                                <th style="padding:8px; border-bottom:1px solid #e5e7eb;">Company</th>
+                                <th style="padding:8px; border-bottom:1px solid #e5e7eb;">Applicant</th>
+                                <th style="padding:8px; border-bottom:1px solid #e5e7eb;">Status</th>
+                                <th style="padding:8px; border-bottom:1px solid #e5e7eb;">Applied</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${jobApplications.map(a => `
+                                <tr class="list-row">
+                                    <td style="padding:8px; border-bottom:1px solid #f3f4f6;">${a.jobTitle}</td>
+                                    <td style="padding:8px; border-bottom:1px solid #f3f4f6;">${a.company}</td>
+                                    <td style="padding:8px; border-bottom:1px solid #f3f4f6;">${a.applicantName || a.applicantEmail}</td>
+                                    <td style="padding:8px; border-bottom:1px solid #f3f4f6;">${a.status}</td>
+                                    <td style="padding:8px; border-bottom:1px solid #f3f4f6;">${a.appliedAt}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
+            document.getElementById('adminAppsTable').innerHTML = appsHtml;
+        }
+
+        function exportJSON(key) {
+            const dataMap = { users, postedJobs, jobApplications };
+            const data = dataMap[key];
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = key + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function deleteUserByAdmin(userId) {
+            if (!currentUser || currentUser.type !== 'admin') return;
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            if (!confirm(`Delete user ${user.name || user.email}? This cannot be undone.`)) return;
+            
+            // Remove user
+            users = users.filter(u => u.id !== userId);
+            // If company: remove their jobs and related applications
+            if (user.type === 'company') {
+                const theirJobIds = postedJobs.filter(j => j.posterEmail === user.email).map(j => j.id);
+                postedJobs = postedJobs.filter(j => j.posterEmail !== user.email);
+                mockJobs = mockJobs.filter(j => !theirJobIds.includes(j.id));
+                jobApplications = jobApplications.filter(a => !theirJobIds.includes(a.jobId));
+            }
+            // If student: remove applications by them
+            if (user.type === 'student') {
+                jobApplications = jobApplications.filter(a => a.applicantEmail !== user.email);
+                userProfiles = userProfiles.filter(p => p.email !== user.email);
+            }
+            saveData();
+            showNotification('🗑️ User deleted.', 'success');
+            renderAdminDashboard();
+        }
+
+        // Restrict only Admin tab when admin logged in
+        function showUserSpecificTabs() {
+            const tabsBar = document.querySelector('.demo-tabs');
+            const tabButtons = document.querySelectorAll('.demo-tabs .tab-btn');
+            const quickPostBtn = document.getElementById('quickPostJob');
+            const companyFilters = document.getElementById('companyFilters');
+            const adminTabBtn = Array.from(tabButtons).find(b => b.textContent.toLowerCase().includes('admin'));
+            
+            if (!currentUser) {
+                hideTabsCompletely();
+                if (quickPostBtn) quickPostBtn.style.display = 'none';
+                if (companyFilters) companyFilters.style.display = 'none';
+                if (adminTabBtn) adminTabBtn.style.display = 'none';
+                return;
+            }
+            
+            if (tabsBar) tabsBar.style.display = 'flex';
+            tabButtons.forEach(btn => { btn.style.display = 'none'; btn.classList.remove('active'); });
+            
+            if (currentUser.type === 'student') {
+                if (quickPostBtn) quickPostBtn.style.display = 'none';
+                if (companyFilters) companyFilters.style.display = 'none';
+                if (adminTabBtn) adminTabBtn.style.display = 'none';
+                tabButtons.forEach(btn => {
+                    const t = btn.textContent.toLowerCase();
+                    if (t.includes('resume parser') || t.includes('job filtering') || t.includes('applications')) {
+                        btn.style.display = 'inline-flex';
+                    }
+                });
+                showTab('resume');
+            } else if (currentUser.type === 'company') {
+                if (quickPostBtn) quickPostBtn.style.display = 'inline-flex';
+                if (companyFilters) companyFilters.style.display = 'inline-flex';
+                if (adminTabBtn) adminTabBtn.style.display = 'none';
+                tabButtons.forEach(btn => {
+                    const t = btn.textContent.toLowerCase();
+                    if (t.includes('post job') || t.includes('applications')) {
+                        btn.style.display = 'inline-flex';
+                    }
+                });
+                populateCompanyJobFilter();
+                showTab('applications');
+            } else if (currentUser.type === 'admin') {
+                if (quickPostBtn) quickPostBtn.style.display = 'none';
+                if (companyFilters) companyFilters.style.display = 'none';
+                if (adminTabBtn) adminTabBtn.style.display = 'inline-flex';
+                tabButtons.forEach(btn => {
+                    const t = btn.textContent.toLowerCase();
+                    if (t.includes('admin')) btn.style.display = 'inline-flex';
+                });
+                renderAdminDashboard();
+                showTab('admin');
+            }
+        }
+    </script>
+</body>
+</html>
